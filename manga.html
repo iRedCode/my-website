@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог манги - MangaSite</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/manga.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">MangaSite</a>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html">Главная</a>
+                <a href="manga.html">Манга</a>
+                <a href="cards.html">Карточки</a>
+                <a href="users.html">Сообщество</a>
+                <a href="profile.html" id="profile-link">Профиль</a>
+                <a href="login.html" id="login-link">Войти</a>
+                <a href="register.html" id="register-link">Регистрация</a>
+                <a href="admin.html" id="admin-link" style="display:none">Админ</a>
+                <button id="logout-btn" style="display:none">Выйти</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <section class="manga-header">
+            <h1>Каталог манги</h1>
+            <p>Откройте для себя новые миры и истории</p>
+        </section>
+
+        <section class="manga-filters">
+            <div class="filter-group">
+                <select id="genre-filter" class="filter-select">
+                    <option value="">Все жанры</option>
+                    <option value="сёнэн">Сёнэн</option>
+                    <option value="сёдзё">Сёдзё</option>
+                    <option value="экшен">Экшен</option>
+                    <option value="романтика">Романтика</option>
+                    <option value="фэнтези">Фэнтези</option>
+                    <option value="драма">Драма</option>
+                </select>
+
+                <select id="sort-filter" class="filter-select">
+                    <option value="title">По названию</option>
+                    <option value="rating">По рейтингу</option>
+                    <option value="year">По году</option>
+                    <option value="chapters">По главам</option>
+                </select>
+
+                <input type="text" id="search-input" class="form-input" placeholder="Поиск манги..." style="width: 200px;">
+
+                <button id="apply-filters" class="form-button">Применить</button>
+                <button id="reset-filters" class="form-button form-button-danger">Сбросить</button>
+            </div>
+        </section>
+
+        <section class="manga-results">
+            <div class="results-info">
+                <span id="results-count">Загрузка...</span>
+            </div>
+            
+            <div class="manga-grid" id="manga-grid">
+                <!-- Карточки манги будут здесь -->
+            </div>
+
+            <div class="pagination" id="pagination">
+                <!-- Пагинация будет здесь -->
+            </div>
+        </section>
+    </main>
+
+    <script src="js/components.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/manga.js"></script>
+</body>
+</html>

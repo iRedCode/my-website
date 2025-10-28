@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Чтение манги - MangaSite</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/manga.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">MangaSite</a>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html">Главная</a>
+                <a href="manga.html">Манга</a>
+                <a href="cards.html">Карточки</a>
+                <a href="users.html">Сообщество</a>
+                <a href="profile.html" id="profile-link">Профиль</a>
+                <a href="login.html" id="login-link">Войти</a>
+                <a href="register.html" id="register-link">Регистрация</a>
+                <a href="admin.html" id="admin-link" style="display:none">Админ</a>
+                <button id="logout-btn" style="display:none">Выйти</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="manga-reader-header" id="manga-header">
+            <!-- Заголовок манги будет загружен через JS -->
+        </div>
+
+        <div class="reader-controls">
+            <div class="control-group">
+                <button id="prev-chapter" class="form-button">← Предыдущая глава</button>
+                <select id="chapter-select" class="filter-select">
+                    <option value="">Выберите главу...</option>
+                </select>
+                <button id="next-chapter" class="form-button">Следующая глава →</button>
+            </div>
+
+            <div class="control-group">
+                <button id="bookmark-btn" class="form-button">Добавить в закладки</button>
+                <button id="mark-read" class="form-button form-button-success">Отметить прочитанной</button>
+                <button id="fullscreen-btn" class="form-button">Полный экран</button>
+            </div>
+        </div>
+
+        <div class="manga-pages" id="manga-pages">
+            <!-- Страницы манги будут здесь -->
+        </div>
+
+        <div class="reader-controls bottom-controls">
+            <div class="control-group">
+                <button id="prev-page" class="form-button">← Назад</button>
+                <span id="page-indicator">Страница 1 из 1</span>
+                <button id="next-page" class="form-button">Вперед →</button>
+            </div>
+        </div>
+
+        <div class="manga-info-section">
+            <h3>Описание</h3>
+            <p id="manga-description"></p>
+            
+            <div class="manga-details">
+                <div class="detail-item">
+                    <strong>Автор:</strong> <span id="manga-author"></span>
+                </div>
+                <div class="detail-item">
+                    <strong>Год:</strong> <span id="manga-year"></span>
+                </div>
+                <div class="detail-item">
+                    <strong>Глав:</strong> <span id="manga-chapters"></span>
+                </div>
+                <div class="detail-item">
+                    <strong>Рейтинг:</strong> <span id="manga-rating"></span>
+                </div>
+                <div class="detail-item">
+                    <strong>Теги:</strong> <span id="manga-tags"></span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Модальное окно полноэкранного просмотра -->
+    <div id="fullscreen-modal" class="modal" style="display: none;">
+        <div class="fullscreen-controls">
+            <button id="close-fullscreen" class="form-button">✕ Закрыть</button>
+            <button id="fs-prev-page" class="form-button">← Назад</button>
+            <span id="fs-page-indicator">Страница 1 из 1</span>
+            <button id="fs-next-page" class="form-button">Вперед →</button>
+        </div>
+        <div class="fullscreen-content" id="fullscreen-content">
+            <!-- Контент для полноэкранного режима -->
+        </div>
+    </div>
+
+    <script src="js/components.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/manga-reader.js"></script>
+</body>
+</html>

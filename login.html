@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход - MangaSite</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/forms.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">MangaSite</a>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html">Главная</a>
+                <a href="register.html">Регистрация</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="form-container">
+            <h2>Вход в аккаунт</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label class="form-label" for="login-email">Email</label>
+                    <input type="email" id="login-email" class="form-input" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="login-password">Пароль</label>
+                    <input type="password" id="login-password" class="form-input" required>
+                </div>
+
+                <button type="submit" class="form-button" style="width: 100%;">
+                    Войти
+                </button>
+            </form>
+
+            <p style="text-align: center; margin-top: 1rem;">
+                Нет аккаунта? <a href="register.html">Зарегистрируйтесь</a>
+            </p>
+
+            <div style="margin-top: 2rem; padding: 1rem; background: #f8f9fa; border-radius: 5px;">
+                <h4>Тестовые аккаунты:</h4>
+                <p><strong>Админ:</strong> admin@manga.site / admin123</p>
+                <p><strong>Пользователь:</strong> fan@example.com / fan123</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+
+    <button onclick="debugAuth()" style="margin-top: 1rem;">Отладка авторизации</button>
+
+<script>
+function debugAuth() {
+    console.log('=== ОТЛАДКА АВТОРИЗАЦИИ ===');
+    
+    // Проверяем localStorage
+    console.log('localStorage currentUser:', localStorage.getItem('currentUser'));
+    
+    // Проверяем загрузку пользователей
+    DataStore.getUsers().then(users => {
+        console.log('Пользователи из DataStore:', users);
+        console.log('Тестовые пользователи:');
+        users.forEach(u => {
+            console.log(`- ${u.email} / ${u.password} (${u.username})`);
+        });
+    }).catch(error => {
+        console.error('Ошибка загрузки пользователей:', error);
+    });
+}
+</script>
+
+<div style="text-align: center; margin-top: 2rem;">
+    <button onclick="debugAuth()" class="form-button">Отладка авторизации</button>
+    <button onclick="resetData()" class="form-button" style="background: #e74c3c; margin-left: 1rem;">Сбросить данные</button>
+</div>
+
+<script>
+function debugAuth() {
+    console.log('=== ОТЛАДКА АВТОРИЗАЦИИ ===');
+    
+    // Проверяем localStorage
+    console.log('localStorage currentUser:', localStorage.getItem('currentUser'));
+    
+    // Проверяем загрузку пользователей
+    DataStore.getUsers().then(users => {
+        console.log('Пользователи из DataStore:', users);
+        console.log('Тестовые пользователи:');
+        users.forEach(u => {
+            console.log(`- ${u.email} / ${u.password} (${u.username})`);
+        });
+    }).catch(error => {
+        console.error('Ошибка загрузки пользователей:', error);
+    });
+}
+
+function resetData() {
+    console.log('Сброс данных...');
+    
+    // Удаляем все данные из localStorage
+    const keys = Object.keys(localStorage);
+    keys.forEach(key => {
+        if (key.startsWith('local_data_')) {
+            localStorage.removeItem(key);
+        }
+    });
+    
+    localStorage.removeItem('currentUser');
+    console.log('Данные сброшены');
+    alert('Данные сброшены. Теперь можно использовать тестовые аккаунты.');
+    location.reload();
+}
+</script>
+
+<button onclick="checkUsers()" style="margin-top: 1rem;">Проверить пользователей</button>
+
+<script>
+async function checkUsers() {
+    console.log('=== ПРОВЕРКА ПОЛЬЗОВАТЕЛЕЙ ===');
+    const users = await DataStore.getUsers();
+    console.log('Загруженные пользователи:', users);
+    
+    if (users.length === 0) {
+        console.error('❌ Файл users.json не загружается!');
+        alert('Ошибка: файл users.json не найден. Проверь папку data/');
+    } else {
+        console.log('✅ Пользователи загружены успешно');
+        users.forEach(user => {
+            console.log(`- ${user.email} (${user.username})`);
+        });
+    }
+}
+</script>
+
+</body>
+</html>

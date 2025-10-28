@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация - MangaSite</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/forms.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">MangaSite</a>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html">Главная</a>
+                <a href="login.html">Войти</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="form-container">
+            <h2>Регистрация</h2>
+            <form id="register-form">
+                <div class="form-group">
+                    <label class="form-label" for="username">Имя пользователя</label>
+                    <input type="text" id="username" class="form-input" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="email">Email</label>
+                    <input type="email" id="email" class="form-input" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="password">Пароль</label>
+                    <input type="password" id="password" class="form-input" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="confirm-password">Подтвердите пароль</label>
+                    <input type="password" id="confirm-password" class="form-input" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="avatar">Аватар (опционально)</label>
+                    <div class="file-upload" id="avatar-upload">
+                        <span>Нажмите для загрузки аватара</span>
+                        <input type="file" id="avatar" accept="image/*">
+                    </div>
+                    <div id="avatar-preview" class="avatar-preview" style="display:none"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="cover">Обложка профиля (опционально)</label>
+                    <div class="file-upload" id="cover-upload">
+                        <span>Нажмите для загрузки обложки</span>
+                        <input type="file" id="cover" accept="image/*">
+                    </div>
+                    <div id="cover-preview" class="cover-preview" style="display:none"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="bio">О себе</label>
+                    <textarea id="bio" class="form-input form-textarea" placeholder="Расскажите о себе..."></textarea>
+                </div>
+
+                <button type="submit" class="form-button form-button-success" style="width: 100%;">
+                    Зарегистрироваться
+                </button>
+            </form>
+
+            <p style="text-align: center; margin-top: 1rem;">
+                Уже есть аккаунт? <a href="login.html">Войдите</a>
+            </p>
+        </div>
+    </main>
+
+    <script src="js/components.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

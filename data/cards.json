@@ -1,0 +1,34 @@
+[
+    {
+        "id": 1,
+        "name": "Наруто Узумаки",
+        "manga": "Наруто",
+        "image": "images/cards/naruto.jpg",
+        "rarity": "rare",
+        "description": "Главный герой, обладающий Девятихвостым демоном-лисом"
+    },
+    {
+        "id": 2,
+        "name": "Саске Учиха",
+        "manga": "Наруто",
+        "image": "images/cards/sasuke.png",
+        "rarity": "rare",
+        "description": "Последний выживший из клана Учиха"
+    },
+    {
+        "id": 3,
+        "name": "Монки Д. Луффи",
+        "manga": "Ван Пис",
+        "image": "images/cards/luffy.jpg",
+        "rarity": "epic",
+        "description": "Капитан Пиратов Соломенной Шляпы, обладатель резинового тела"
+    },
+    {
+        "id": 4,
+        "name": "Эрен Йегер",
+        "manga": "Атака Титанов",
+        "image": "images/cards/eren.jpg",
+        "rarity": "legendary",
+        "description": "Обладатель силы Титана-прародителя и Титана-атакующего"
+    }
+]

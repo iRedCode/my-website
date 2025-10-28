@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель - MangaSite</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/forms.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">MangaSite</a>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html">Главная</a>
+                <a href="manga.html">Манга</a>
+                <a href="cards.html">Карточки</a>
+                <a href="users.html">Сообщество</a>
+                <a href="profile.html" id="profile-link">Профиль</a>
+                <a href="login.html" id="login-link">Войти</a>
+                <a href="register.html" id="register-link">Регистрация</a>
+                <a href="admin.html" id="admin-link" style="display:none">Админ</a>
+                <button id="logout-btn" style="display:none">Выйти</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <section class="admin-header">
+            <h1>Админ-панель</h1>
+            <p>Управление контентом сайта</p>
+        </section>
+
+        <div class="admin-tabs">
+            <button class="tab-button active" data-tab="cards-tab">Управление карточками</button>
+            <button class="tab-button" data-tab="manga-tab">Управление мангой</button>
+            <button class="tab-button" data-tab="users-tab">Управление пользователями</button>
+        </div>
+
+        <!-- Вкладка карточек -->
+        <div id="cards-tab" class="tab-content active">
+            <div class="admin-section">
+                <h2>Создание новой карточки</h2>
+                <form id="create-card-form" class="admin-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="card-name">Имя персонажа</label>
+                            <input type="text" id="card-name" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="card-manga">Манга</label>
+                            <select id="card-manga" class="form-input" required>
+                                <option value="">Выберите мангу...</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="card-rarity">Редкость</label>
+                            <select id="card-rarity" class="form-input" required>
+                                <option value="common">Обычная</option>
+                                <option value="rare">Редкая</option>
+                                <option value="epic">Эпическая</option>
+                                <option value="legendary">Легендарная</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="card-id">ID карточки</label>
+                            <input type="text" id="card-id" class="form-input" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="card-description">Описание</label>
+                        <textarea id="card-description" class="form-input form-textarea"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Изображение карточки</label>
+                        <div class="file-upload" id="card-image-upload">
+                            <span>Нажмите для загрузки изображения</span>
+                            <input type="file" id="card-image" accept="image/*" required>
+                        </div>
+                        <div id="card-image-preview" class="image-preview"></div>
+                    </div>
+
+                    <!-- Обрезка изображения -->
+                    <div class="image-cropper" id="image-cropper" style="display: none;">
+                        <h3>Обрезка изображения</h3>
+                        <div class="crop-container">
+                            <div class="crop-area" id="crop-area">
+                                <img id="crop-image" src="" alt="Для обрезки">
+                                <div class="crop-frame"></div>
+                            </div>
+                        </div>
+                        <div class="crop-controls">
+                            <button type="button" id="zoom-in" class="form-button">+</button>
+                            <button type="button" id="zoom-out" class="form-button">-</button>
+                            <button type="button" id="crop-apply" class="form-button form-button-success">Применить обрезку</button>
+                            <button type="button" id="crop-cancel" class="form-button form-button-danger">Отмена</button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="form-button form-button-success">Создать карточку</button>
+                </form>
+            </div>
+
+            <div class="admin-section">
+                <h2>Существующие карточки</h2>
+                <div class="admin-cards-grid" id="admin-cards-grid">
+                    <!-- Карточки для управления -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Вкладка манги -->
+        <div id="manga-tab" class="tab-content">
+            <div class="admin-section">
+                <h2>Добавление новой манги</h2>
+                <form id="create-manga-form" class="admin-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="manga-title">Название манги</label>
+                            <input type="text" id="manga-title" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="manga-author">Автор</label>
+                            <input type="text" id="manga-author" class="form-input" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="manga-year">Год</label>
+                            <input type="number" id="manga-year" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="manga-chapters">Количество глав</label>
+                            <input type="number" id="manga-chapters" class="form-input" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="manga-description-admin">Описание</label>
+                        <textarea id="manga-description-admin" class="form-input form-textarea" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="manga-tags-input">Теги (через запятую)</label>
+                        <input type="text" id="manga-tags-input" class="form-input" placeholder="сёнэн, экшен, приключения">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="manga-cover">Обложка</label>
+                        <input type="file" id="manga-cover" accept="image/*" required>
+                    </div>
+
+                    <button type="submit" class="form-button form-button-success">Добавить мангу</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Вкладка пользователей -->
+        <div id="users-tab" class="tab-content">
+            <div class="admin-section">
+                <h2>Управление пользователями</h2>
+                <div class="users-list" id="users-list">
+                    <!-- Список пользователей -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Модальное окно редактирования карточки -->
+    <div id="edit-card-modal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 500px;">
+            <span class="close">&times;</span>
+            <h3>Редактирование карточки</h3>
+            <form id="edit-card-form">
+                <div class="form-group">
+                    <label class="form-label" for="edit-card-name">Имя персонажа</label>
+                    <input type="text" id="edit-card-name" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="edit-card-manga">Манга</label>
+                    <select id="edit-card-manga" class="form-input" required>
+                        <option value="">Выберите мангу...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="edit-card-rarity">Редкость</label>
+                    <select id="edit-card-rarity" class="form-input" required>
+                        <option value="common">Обычная</option>
+                        <option value="rare">Редкая</option>
+                        <option value="epic">Эпическая</option>
+                        <option value="legendary">Легендарная</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="edit-card-description">Описание</label>
+                    <textarea id="edit-card-description" class="form-input form-textarea"></textarea>
+                </div>
+                <input type="hidden" id="edit-card-id">
+                <button type="submit" class="form-button form-button-success">Сохранить изменения</button>
+                <button type="button" id="delete-card" class="form-button form-button-danger">Удалить карточку</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/components.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

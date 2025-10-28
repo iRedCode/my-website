@@ -1,0 +1,44 @@
+[
+    {
+        "id": 1,
+        "username": "admin",
+        "email": "admin@manga.site",
+        "password": "admin123",
+        "role": "admin",
+        "avatar": "images/avatars/default.jpg",
+        "cover": "images/covers/default.jpg",
+        "bio": "Администратор сайта. Люблю мангу и аниме!",
+        "joined": "2024-01-01",
+        "bookmarks": [1, 2],
+        "readManga": [1],
+        "cards": [1, 2]
+    },
+    {
+        "id": 2,
+        "username": "manga_fan",
+        "email": "fan@example.com",
+        "password": "fan123",
+        "role": "user",
+        "avatar": "images/avatars/default.jpg",
+        "cover": "images/covers/default.jpg",
+        "bio": "Большой поклонник манги, особенно сёнэн и сэйнэн!",
+        "joined": "2024-01-15",
+        "bookmarks": [2, 3],
+        "readManga": [2],
+        "cards": [3, 4]
+    },
+    {
+        "id": 3,
+        "username": "otaku_girl",
+        "email": "otaku@example.com",
+        "password": "otaku123",
+        "role": "user",
+        "avatar": "images/avatars/default.jpg",
+        "cover": "images/covers/default.jpg",
+        "bio": "Обожаю сёдзё мангу и романтические истории 💕",
+        "joined": "2024-01-20",
+        "bookmarks": [1, 3],
+        "readManga": [1, 2, 3],
+        "cards": [1, 2, 3, 4]
+    }
+]
